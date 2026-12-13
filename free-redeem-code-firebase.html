@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Free Redeem Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#f5c542;--r:#e11d2e;--c:#14110a;--t:#f4efe0;--m:#a89f86;--l:#2e2712;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;color:var(--t);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h2{font-size:18px;margin:14px 0 8px;color:var(--g)}h3{font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--l)}
+.logo{font-weight:800;color:var(--g);font-size:18px}.logo b{color:var(--r)}
+main{padding:0 14px 10px}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center}.sb{justify-content:space-between}.grow{flex:1}
+.coin{font-size:34px;font-weight:800;color:var(--g)}.mu{color:var(--m);font-size:13px}
+button,.btn{background:linear-gradient(135deg,var(--g),#c9941a);color:#000;border:0;border-radius:10px;padding:10px 14px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.red,.btn.red{background:linear-gradient(135deg,var(--r),#8f0f1b);color:#fff}
+button.gh{background:transparent;color:var(--g);border:1px solid var(--g)}
+button:disabled{opacity:.45}button:active{transform:scale(.97)}
+input,select{width:100%;background:#0b0a06;border:1px solid var(--l);color:var(--t);border-radius:10px;padding:11px;font:inherit;margin:4px 0}
+input:focus{outline:2px solid var(--g)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;flex-wrap:nowrap;background:#0a0804;border-top:1px solid var(--g);padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{flex:1 1 0;min-width:0;text-align:center;font-size:10px;color:var(--m);position:relative;padding:2px 0;cursor:pointer}
+nav a i{display:block;font-style:normal;font-size:20px}
+nav a.on{color:var(--g)}nav a.on i{transform:translateY(-2px) scale(1.15);transition:.2s}
+nav em{position:absolute;top:-2px;left:56%;background:var(--r);color:#fff;font-size:9px;font-style:normal;border-radius:8px;padding:0 5px}
+.ban{background:linear-gradient(135deg,#7a0a14,var(--r) 45%,var(--g));border-radius:18px;padding:26px 16px;text-align:center;border:2px solid var(--g);animation:glow 2.4s ease-in-out infinite}
+.ban h1{font-size:30px;color:#fff;text-shadow:0 2px 6px #000}.ban p{color:#fff3c9}
+@keyframes glow{50%{box-shadow:0 0 22px var(--g)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opt{border:2px solid var(--l);border-radius:12px;padding:10px;margin:6px 0;display:flex;justify-content:space-between;cursor:pointer}
+.opt.on{border-color:var(--g);background:#201a08}
+.bd{font-size:11px;padding:2px 8px;border-radius:9px;font-weight:700;background:#444}
+.Pending{background:#8a6d00}.Approved{background:#1d6f9f}.Completed,.Success{background:#1f7a3a}.Rejected,.Failed{background:#a01522}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}.tabs button{white-space:nowrap;flex:0 0 auto;padding:8px 12px}
+.pl{color:#59d27a;font-weight:700}.mi{color:#ff6b78;font-weight:700}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--g);color:#000;padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;display:none;max-width:90%}
+.opts button{margin:2px 0;width:100%}
+</style></head><body>
+<div id="toast"></div><div id="app"><main style="padding-top:40px;text-align:center"><p class="mu">Loading...</p></main></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* STEP: paste your own Firebase web config here (Firebase Console > Project settings > Your apps). */
+const CFG={apiKey:"AIzaSyAc45NgM8mY-kUFMhX3jxEKbrV0Z0G1yRE",authDomain:"free-redeem-code-5a9a2.firebaseapp.com",projectId:"free-redeem-code-5a9a2",storageBucket:"free-redeem-code-5a9a2.firebasestorage.app",messagingSenderId:"998317748607",appId:"1:998317748607:web:d33838446d603714efaa4a"};
+const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const READY=typeof firebase!=='undefined'&&!CFG.apiKey.startsWith('PASTE');
+let auth,db,FV,inc,tsn;
+const OPT=[['Google Play ₹10',100],['Google Play ₹50',450],['Google Play ₹100',850],['Amazon Voucher ₹100',900]];
+const QZ=[['Capital of India?',['Mumbai','New Delhi','Kolkata'],1],['Days in a week?',['5','7','10'],1],['Which metal is gold?',['Yellow metal','Liquid','Gas'],0],['2 + 2 = ?',['3','4','5'],1]];
+const MS=[['tg','Join our Telegram'],['yt','Subscribe on YouTube'],['ig','Follow on Instagram']];
+let S={id:null,u:null,tx:[],reds:[],notes:[],offers:[],set:{},refs:[],users:[],adm:false,ok:false},un=[],pg='home',sel=0,AT='users',aq='',au='login',wt=0,tm,busy=0;
+const ms=t=>t&&t.toMillis?t.toMillis():(+t||0),fd=t=>new Date(ms(t)).toLocaleString(),dstr=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),has=id=>S.tx.some(t=>t.id===id);
+function T(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tm);tm=setTimeout(()=>t.style.display='none',3200);const e=$('#er');if(e)e.textContent=m}
+function fail(e){const c=(e&&e.code)||'';const m={'auth/email-already-in-use':'Account already exists. Please login','auth/invalid-credential':'Wrong email/mobile or password','auth/wrong-password':'Wrong email/mobile or password','auth/user-not-found':'No account found','auth/weak-password':'Password needs 6+ characters','auth/network-request-failed':'No internet connection','unavailable':'No internet connection','permission-denied':'Not allowed. Check your phone date/time, then try again','auth/too-many-requests':'Too many tries. Wait a few minutes'}[c];T(m||'Error: '+(c||e))}
+addEventListener('offline',()=>T('No internet connection'));addEventListener('online',()=>T('Back online'));
+function sub(q,f){un.push(q.onSnapshot(s=>{f(s);R()},e=>fail(e)))}
+const srt=a=>a.sort((x,y)=>ms(y.ts)-ms(x.ts)),L=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+if(READY){firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();FV=firebase.firestore.FieldValue;inc=n=>FV.increment(n);tsn=()=>FV.serverTimestamp();
+auth.onAuthStateChanged(async us=>{un.forEach(f=>f());un=[];S={...S,id:null,u:null,tx:[],reds:[],notes:[],offers:[],set:{},refs:[],users:[],adm:false,ok:true};
+if(!us){R();return}const id=us.uid;S.id=id;try{S.adm=(await db.doc('admins/'+id).get()).exists}catch(e){}
+sub(db.doc('users/'+id),s=>S.u=s.exists?{...s.data(),id}:null);
+sub(db.collection('users/'+id+'/tx').orderBy('ts','desc').limit(300),s=>S.tx=L(s));
+sub(S.adm?db.collection('reds'):db.collection('reds').where('uid','==',id),s=>S.reds=srt(L(s)));
+sub(db.collection('notes').where('uid','in',[id,'all']),s=>S.notes=srt(L(s)));
+sub(db.collection('offers'),s=>S.offers=srt(L(s)));
+sub(db.doc('settings/links'),s=>S.set=s.exists?s.data():{});
+sub(db.collection('refs').where('by','==',id),s=>S.refs=srt(L(s)));
+if(S.adm)sub(db.collection('users'),s=>S.users=L(s));R()})}
+/* ---------- auth ---------- */
+async function signup(){const g=i=>$(i).value.trim(),un_=g('#su'),idn=g('#si'),em=g('#se').toLowerCase(),mo=g('#sm'),pw=$('#sp').value,cp=$('#sc').value,rc=g('#sr').toUpperCase();
+if(un_.length<3)return T('Username needs 3+ characters');if(!idn)return T('ID Name is required');if(!em&&!mo)return T('Enter an email or a mobile number');
+if(em&&!/^\S+@\S+\.\S+$/.test(em))return T('Email is not valid');if(mo&&!/^\d{10}$/.test(mo))return T('Mobile must be 10 digits');
+if(pw.length<6)return T('Password needs 6+ characters');if(pw!==cp)return T('Passwords do not match');if(busy)return;busy=1;T('Please wait...');
+let c;try{c=await auth.createUserWithEmailAndPassword(em||mo+'@mobile.frc',pw)}catch(e){busy=0;return fail(e)}
+try{const id=c.user.uid;let by='';if(rc){const s=await db.doc('codes/'+rc).get();if(s.exists&&s.data().uid!==id)by=s.data().uid}
+const code='FRC'+Math.random().toString(36).slice(2,7).toUpperCase(),b=db.batch();
+b.set(db.doc('users/'+id),{un:un_,idn,em,mo,code,coins:0,earned:0,redeemed:0,vip:false,by,ts:tsn(),seen:0,lastTx:''});b.set(db.doc('codes/'+code),{uid:id});
+if(by)b.set(db.doc('refs/'+id),{by,code:rc,name:un_,claimed:false,ts:tsn()});await b.commit();if(rc&&!by)T('Referral code not valid, account created without it')}
+catch(e){try{await c.user.delete()}catch(x){}fail(e)}busy=0}
+const mail=i=>/^\d{10}$/.test(i)?i+'@mobile.frc':i;
+async function login(){const i=$('#li').value.trim().toLowerCase();if(!i||!$('#lp').value)return T('Enter email/mobile and password');try{await auth.signInWithEmailAndPassword(mail(i),$('#lp').value)}catch(e){fail(e)}}
+async function reset(){const i=$('#li').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(i))return T('Password reset needs the email you signed up with');try{await auth.sendPasswordResetEmail(i);T('Reset link sent. Check your email')}catch(e){fail(e)}}
+const logout=()=>{auth.signOut();au='login';pg='home'};
+/* ---------- coins (all writes are checked by Firestore Rules) ---------- */
+async function reward(type,id,amt,note){const r=db.doc('users/'+S.id),b=db.batch();
+b.set(r.collection('tx').doc(id),{type,amt,note,st:'Success',ts:tsn(),rid:''});b.update(r,{coins:inc(amt),earned:inc(amt),lastTx:id});
+try{await b.commit();T(amt?'+'+amt+' coins':'Saved')}catch(e){fail(e)}}
+function ad(cb){if($('#adv'))return;const o=document.createElement('div');o.id='adv';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px';let n=5;const l=S.set.adl||'',t=S.set.adt||'Your ad space';
+o.innerHTML=`<div class="card" style="width:100%;max-width:360px;text-align:center"><div class="mu">Advertisement</div><h3 style="margin:12px 0">${E(t)}</h3>${/^https?:\/\//.test(l)?`<a class="btn red" href="${E(l)}" target="_blank" rel="noopener">Open ad</a>`:'<p class="mu">No ad added yet.</p>'}<p style="margin:14px 0"><button id="adb" disabled>Wait ${n}s</button></p></div>`;
+document.body.appendChild(o);const b=o.querySelector('#adb'),iv=setInterval(()=>{n--;if(n>0)b.textContent='Wait '+n+'s';else{clearInterval(iv);b.disabled=false;b.textContent='Close and get coins';b.onclick=()=>{o.remove();cb()}}},1000)}
+const checkin=()=>{const id='ci_'+dstr();if(has(id))return T('Already checked in today');ad(()=>reward('checkin',id,10,'Daily check-in'))};
+function watch(){let n=1;while(has('w_'+dstr()+'_'+n))n++;if(n>5)return T('Daily limit reached (5)');if(wt)return;const id='w_'+dstr()+'_'+n;wt=10;
+const iv=setInterval(()=>{wt--;if(wt<=0){clearInterval(iv);wt=0;reward('watch',id,5,'Watched video')}R()},1000);R()}
+function mis(k){if(has('m_'+k))return T('Already claimed');const l=S.set[k];if(!l)return T('This link is not added yet. Please check back soon.');if(!okLink(k,l))return T('This link is not valid right now');window.open(l,'_blank','noopener');ad(()=>reward('mission','m_'+k,20,'Mission: '+k))}
+function qz(i){const id='q_'+dstr(),n=Math.floor(Date.now()/864e5)%QZ.length;if(has(id))return T('Quiz done for today');const ok=i===QZ[n][2];ad(()=>{reward('quiz',id,ok?10:0,ok?'Quiz correct':'Quiz wrong');T(ok?'Correct! +10 coins':'Wrong answer. Try tomorrow')})}
+async function claim(rid,name){const r=db.doc('users/'+S.id),b=db.batch();b.update(db.doc('refs/'+rid),{claimed:true});
+b.set(r.collection('tx').doc('r_'+rid),{type:'referral',amt:50,note:'Referral: '+name,st:'Success',ts:tsn(),rid});b.update(r,{coins:inc(50),earned:inc(50),lastTx:'r_'+rid});
+try{await b.commit();T('+50 coins')}catch(e){fail(e)}}
+async function rq(){const o=OPT[sel],u=S.u;if(u.coins<o[1])return T('Not enough coins. Need '+o[1]);if(busy)return;busy=1;const id='R'+Date.now().toString(36).toUpperCase(),r=db.doc('users/'+S.id),b=db.batch();
+b.set(db.doc('reds/'+id),{uid:S.id,un:u.un,opt:o[0],c:o[1],st:'Pending',resp:'',ts:tsn()});
+b.set(r.collection('tx').doc('rd_'+id),{type:'redeem',amt:-o[1],note:o[0]+' ('+id+')',st:'Pending',ts:tsn(),rid:id});b.update(r,{coins:inc(-o[1]),redeemed:inc(o[1]),lastTx:'rd_'+id});
+try{await b.commit();T('Request sent')}catch(e){fail(e)}busy=0}
+/* ---------- admin (allowed only if you create admins/<your uid> in the console) ---------- */
+const usr=id=>S.users.find(u=>u.id===id)||{un:'?'};
+async function setS(id,st){const r=S.reds.find(x=>x.id===id);if(!r||r.st==='Rejected'||r.st==='Completed')return T('Final status, cannot change');const v=($('#rc'+id)||{}).value||'';
+if(st==='Completed'&&!v.trim())return T('Type the real code/response first');const b=db.batch(),u=db.doc('users/'+r.uid);
+b.update(db.doc('reds/'+id),{st,resp:v.trim()||r.resp});b.update(u.collection('tx').doc('rd_'+id),{st:st==='Rejected'?'Failed':st==='Completed'?'Success':'Pending'});
+if(st==='Rejected'){b.set(u.collection('tx').doc('rf_'+id),{type:'refund',amt:r.c,note:'Rejected '+id,st:'Success',ts:tsn(),rid:id});b.update(u,{coins:inc(r.c),redeemed:inc(-r.c)})}
+b.set(db.collection('notes').doc(),{uid:r.uid,type:'Redeem',text:'Request '+id+' is '+st+(st==='Completed'?'. Response: '+v.trim():''),ts:tsn()});
+try{await b.commit();T('Updated')}catch(e){fail(e)}}
+async function give(uid,amt,note,type){const u=db.doc('users/'+uid),b=db.batch();b.set(u.collection('tx').doc('a_'+Date.now()+Math.random().toString(36).slice(2,5)),{type,amt,note,st:'Success',ts:tsn(),rid:''});
+b.update(u,amt>0?{coins:inc(amt),earned:inc(amt)}:{coins:inc(amt)});b.set(db.collection('notes').doc(),{uid,type:'Coins',text:(amt>0?'+':'')+amt+' coins: '+note,ts:tsn()});return b.commit()}
+async function adj(){const uid=$('#au').value,a=parseInt($('#aa').value,10),n=$('#an2').value.trim()||'Admin adjustment',u=S.users.find(x=>x.id===uid);if(!u||!a||a<-10000||a>10000)return T('Pick a user and enter coins (-10000 to 10000)');if(u.coins+a<0)return T('Balance cannot go below 0');
+try{await give(uid,a,n,'admin');T('Done')}catch(e){fail(e)}}
+async function vipGive(){const ids=[...document.querySelectorAll('.vk:checked')].map(x=>x.value),c=parseInt($('#vc').value,10),m=$('#vm').value.trim();
+if(!ids.length)return T('Select at least one VIP user');if(!(c>=1&&c<=10000))return T('Enter coins from 1 to 10000');try{for(const id of ids)await give(id,c,'VIP prize'+(m?': '+m:''),'prize');T('Prize sent to '+ids.length+' user(s)')}catch(e){fail(e)}}
+const vipT=async id=>{try{await db.doc('users/'+id).update({vip:!usr(id).vip})}catch(e){fail(e)}};
+async function offer(){const t=$('#ot').value.trim(),d=$('#od').value.trim();if(!t)return T('Offer title required');const b=db.batch();b.set(db.collection('offers').doc(),{t,d,ts:tsn()});b.set(db.collection('notes').doc(),{uid:'all',type:'Offer',text:'New offer: '+t,ts:tsn()});
+try{await b.commit();T('Offer published and users notified')}catch(e){fail(e)}}
+async function ann(){const t=$('#an').value.trim();if(!t)return T('Write a message');try{await db.collection('notes').add({uid:'all',type:'Announcement',text:t,ts:tsn()});T('Sent to all users')}catch(e){fail(e)}}
+const SOC={tg:['Telegram',/^https:\/\/(t\.me|telegram\.me)\/\S+$/i,'https://t.me/yourchannel'],yt:['YouTube',/^https:\/\/((www|m)\.)?(youtube\.com|youtu\.be)\/\S+$/i,'https://youtube.com/@yourchannel'],ig:['Instagram',/^https:\/\/(www\.)?instagram\.com\/\S+$/i,'https://instagram.com/yourpage']};
+let LD={};const okLink=(k,v)=>SOC[k][1].test(v),fixL=v=>v.replace(/^http:\/\//i,'https://').replace(/^(?!https:\/\/)/i,'https://');
+const linksV=()=>`<div class="card"><h3>Social media links</h3><p class="mu">Paste your real profile links. Leave a box empty to hide that link from users.</p>${Object.keys(SOC).map(k=>`<div style="margin-top:12px"><b>${SOC[k][0]}</b><input id="s_${k}" inputmode="url" placeholder="${SOC[k][2]}" value="${E(LD[k]!==undefined?LD[k]:S.set[k])}" oninput="LD['${k}']=this.value"><div class="row"><button class="gh grow" onclick="testLink('${k}')">Test</button><button class="red grow" onclick="delLink('${k}')">Remove</button></div></div>`).join('')}<button style="width:100%;margin-top:14px" onclick="saveLinks()">Save Changes</button></div>`;
+async function saveLinks(){const o={};for(const k in SOC){let v=($('#s_'+k).value||'').trim();if(v){v=fixL(v);if(!okLink(k,v))return T(SOC[k][0]+' link looks wrong. Example: '+SOC[k][2]);}o[k]=v}
+try{await db.doc('settings/links').set(o,{merge:true});LD={};T('Links saved')}catch(e){fail(e)}}
+async function delLink(k){try{await db.doc('settings/links').set({[k]:''},{merge:true});delete LD[k];T(SOC[k][0]+' link removed')}catch(e){fail(e)}}
+function testLink(k){let v=($('#s_'+k).value||'').trim();if(!v)return T('Type the link first');v=fixL(v);if(!okLink(k,v))return T('Link looks wrong. Example: '+SOC[k][2]);window.open(v,'_blank','noopener')}
+async function sets(){const o={mail:$('#s_mail').value.trim(),adl:$('#s_adl').value.trim(),adt:$('#s_adt').value.trim()};
+if(o.mail&&!/^\S+@\S+\.\S+$/.test(o.mail))return T('Support email is not valid');if(o.adl&&!/^https:\/\/\S+$/i.test(o.adl))return T('Ad link must start with https://');
+try{await db.doc('settings/links').set(o,{merge:true});T('Settings saved')}catch(e){fail(e)}}
+/* ---------- views ---------- */
+function txList(a){return a.length?a.map(t=>`<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--l)"><div><div>${E(t.type)} <span class="bd ${t.st}">${t.st}</span></div><div class="mu">${E(t.note)} | ${fd(t.ts)}</div></div><span class="${t.amt>0?'pl':'mi'}">${t.amt>0?'+':''}${t.amt}</span></div>`).join(''):'<p class="mu">No transactions yet.</p>'}
+function UL(){const e=$('#ul');if(e)e.innerHTML=userList()}
+function userList(){const q=aq.toLowerCase();return S.users.filter(u=>!q||[u.un,u.idn,u.em,u.mo,u.code].join(' ').toLowerCase().includes(q)).map(u=>`<div class="card"><div class="row sb"><b>${u.vip?'⭐ ':''}${E(u.un)}</b><span class="coin" style="font-size:18px">${u.coins}</span></div><div class="mu">${E(u.idn)} | ${E(u.em||u.mo)}<br>Earned ${u.earned} | Redeemed ${u.redeemed}</div><button class="gh" style="margin-top:6px" onclick="vipT('${u.id}')">${u.vip?'Remove VIP':'Make VIP'}</button></div>`).join('')||'<p class="mu">No users found.</p>'}
+function admin(){const tabs=[['users','Users'],['reqs','Requests'],['coins','Coins'],['off','Offers'],['vip','VIP Prize'],['links','Social Links'],['set','Settings']];let b='';
+if(AT==='users')b=`<input placeholder="Search users" value="${E(aq)}" oninput="aq=this.value;UL()"><div id="ul">${userList()}</div>`;
+if(AT==='reqs')b=S.reds.map(r=>`<div class="card"><div class="row sb"><b>${E(r.opt)}</b><span class="bd ${r.st}">${r.st}</span></div><div class="mu">${r.id} | ${E(r.un)} | ${r.c} coins | ${fd(r.ts)}</div>${r.resp?`<p>Response: ${E(r.resp)}</p>`:''}${r.st==='Pending'||r.st==='Approved'?`<input id="rc${r.id}" placeholder="Real code / response (needed for Completed)"><div class="row"><button class="grow" onclick="setS('${r.id}','Approved')">Approve</button><button class="grow red" onclick="setS('${r.id}','Rejected')">Reject</button><button class="grow gh" onclick="setS('${r.id}','Completed')">Complete</button></div>`:''}</div>`).join('')||'<p class="mu">No redeem requests.</p>';
+if(AT==='coins')b=`<div class="card"><h3>Add or deduct coins</h3><select id="au">${S.users.map(u=>`<option value="${u.id}">${E(u.un)} (${u.coins})</option>`).join('')}</select><input id="aa" inputmode="numeric" placeholder="Coins (use - to deduct)"><input id="an2" placeholder="Reason"><button style="width:100%" onclick="adj()">Save</button></div>`;
+if(AT==='off')b=`<div class="card"><h3>Publish new offer</h3><input id="ot" placeholder="Offer title"><input id="od" placeholder="Details"><button onclick="offer()">Publish and notify all</button></div><div class="card"><h3>Announcement</h3><input id="an" placeholder="Message to all users"><button class="red" onclick="ann()">Send announcement</button></div>`;
+if(AT==='vip')b=`<div class="card"><h3>Give prize to VIP users</h3>${S.users.filter(u=>u.vip).map(u=>`<label class="row" style="padding:6px 0"><input type="checkbox" class="vk" value="${u.id}" style="width:auto"><span class="grow">⭐ ${E(u.un)} <span class="mu">(${u.coins} coins)</span></span></label>`).join('')||'<p class="mu">No VIP users yet. Use Make VIP in Users tab.</p>'}<input id="vc" inputmode="numeric" placeholder="Prize coins (1 to 10000)"><input id="vm" placeholder="Prize message (optional)"><button class="red" style="width:100%" onclick="vipGive()">Give prize</button></div>`;
+if(AT==='links')b=linksV();
+if(AT==='set')b=`<div class="card"><h3>Support email and ad</h3>${[['mail','Support email'],['adl','Ad link (https://...)'],['adt','Ad text']].map(x=>`<input id="s_${x[0]}" placeholder="${x[1]}" value="${E(S.set[x[0]])}">`).join('')}<button onclick="sets()">Save settings</button></div>`;
+return `<div class="row sb"><h2>Admin Panel</h2><button class="gh" onclick="go('support')">Back</button></div><div class="tabs">${tabs.map(t=>`<button class="${AT===t[0]?'':'gh'}" onclick="AT='${t[0]}';R()">${t[1]}</button>`).join('')}</div>${b}`}
+const go=p=>{pg=p;R();scrollTo(0,0)},unread=u=>S.notes.filter(n=>ms(n.ts)>u.seen).length;
+function refCard(u){const tot=S.refs.length;return `<div class="card"><div class="mu">Your referral code (50 coins per signup)</div><div class="row sb"><span class="coin" style="font-size:24px">${u.code}</span><button onclick="navigator.clipboard&&navigator.clipboard.writeText('${u.code}').then(()=>T('Code copied'),()=>T('Copy failed'))">Copy</button></div><p>Total referrals: <b>${tot}</b> | Earned: <b>${S.refs.filter(r=>r.claimed).length*50}</b></p>${S.refs.map(r=>`<div class="row sb" style="padding:4px 0"><span class="mu">${E(r.name)} | ${fd(r.ts)}</span>${r.claimed?'<span class="bd Success">Claimed</span>':`<button onclick="claim('${r.id}','${E(r.name)}')">Claim 50</button>`}</div>`).join('')}</div>`}
+function home(u){return `<div class="card"><div class="mu">Welcome back,</div><h3 style="font-size:20px">${u.vip?'⭐ ':''}${E(u.un)}</h3><div class="mu">Available coins</div><div class="coin">${u.coins}</div><div class="row"><button class="grow" onclick="checkin()">Daily Check-in</button><button class="grow red" onclick="go('earn')">Earn more</button></div></div>
+<div class="row"><button class="grow gh" onclick="go('earn')">Watch &amp; Earn</button><button class="grow gh" onclick="go('earn')">Missions</button><button class="grow gh" onclick="go('earn')">Quiz</button></div>
+<h2>Latest offers</h2>${S.offers.slice(0,3).map(o=>`<div class="card"><b>${E(o.t)}</b><div class="mu">${E(o.d)}</div></div>`).join('')||'<p class="mu">No offers yet. Check back soon.</p>'}
+<h2>Notifications</h2>${S.notes.slice(0,3).map(n=>`<div class="card">${E(n.text)}<div class="mu">${fd(n.ts)}</div></div>`).join('')||'<p class="mu">Nothing new.</p>'}<h2>Referral rewards</h2>${refCard(u)}`}
+function earn(u){const d=dstr(),q=QZ[Math.floor(Date.now()/864e5)%QZ.length];let w=0;for(let i=1;i<=5;i++)if(has('w_'+d+'_'+i))w++;
+return `<h2>Daily Check-in</h2><div class="card row sb"><div>+10 coins every day</div><button ${has('ci_'+d)?'disabled':''} onclick="checkin()">${has('ci_'+d)?'Done today':'Check in'}</button></div>
+<h2>Watch &amp; Earn</h2><div class="card row sb"><div>+5 coins per video<div class="mu">${w}/5 today</div></div><button ${wt||w>=5?'disabled':''} onclick="watch()">${wt?'Watching '+wt+'s':w>=5?'Limit reached':'Watch'}</button></div>
+<h2>Missions</h2>${MS.map(m=>`<div class="card row sb"><div>${m[1]}<div class="mu">+20 coins, one time</div></div><button ${has('m_'+m[0])?'disabled':''} onclick="mis('${m[0]}')">${has('m_'+m[0])?'Claimed':'Start'}</button></div>`).join('')}
+<h2>Quiz (+10 coins)</h2><div class="card"><b>${q[0]}</b>${has('q_'+d)?'<p class="mu">You played today. Come back tomorrow.</p>':q[1].map((o,i)=>`<button class="gh opts" onclick="qz(${i})">${o}</button>`).join('')}</div>
+<h2>Today's rewards</h2>${txList(S.tx.filter(t=>t.id.includes(d)&&t.amt>=0).slice(0,10))}<h2>Referral</h2>${refCard(u)}`}
+function redeem(u){const o=OPT[sel];return `<div class="ban"><h1>REDEEM CODE</h1><p>Turn your coins into real rewards</p></div>
+<h2>Choose reward (you have ${u.coins} coins)</h2>${OPT.map((x,i)=>`<div class="opt ${sel===i?'on':''}" onclick="sel=${i};R()"><span>${x[0]}</span><b style="color:var(--g)">${x[1]} coins</b></div>`).join('')}
+<div class="row"><button class="grow red" onclick="rq()">Redeem Request</button><a class="btn gh" style="border:1px solid var(--g);background:none;color:var(--g)" href="mailto:${E(S.set.mail)}?subject=${encodeURIComponent('Redeem request: '+o[0]+' ('+u.un+')')}" onclick="if(!${!!S.set.mail}){T('Support email not set yet');return false}">✉ Mail</a></div>
+<p class="mu" style="margin-top:6px">Your code or reply arrives within 24 hours, only after the admin fulfils the request.</p>
+<h2>Request history</h2>${S.reds.filter(r=>r.uid===S.id).map(r=>`<div class="card"><div class="row sb"><b>${E(r.opt)}</b><span class="bd ${r.st}">${r.st}</span></div><div class="mu">${r.id} | ${r.c} coins | ${fd(r.ts)}</div>${r.st==='Pending'||r.st==='Approved'?`<div class="cd" data-t="${ms(r.ts)+864e5}" style="color:var(--g);font-weight:700;margin-top:4px"></div>`:''}${r.resp?`<p>Response: ${E(r.resp)}</p>`:''}</div>`).join('')||'<p class="mu">No requests yet.</p>'}`}
+const wallet=u=>`<div class="card"><div class="mu">Total coins</div><div class="coin">${u.coins}</div><div class="row"><div class="grow">Earned<br><b class="pl">${u.earned}</b></div><div class="grow">Redeemed<br><b class="mi">${u.redeemed}</b></div></div></div><h2>Transactions</h2>${txList(S.tx)}`;
+const notifs=()=>`<h2>Notifications</h2>${S.notes.map(n=>`<div class="card"><span class="bd">${n.type}</span> ${E(n.text)}<div class="mu">${fd(n.ts)}</div></div>`).join('')||'<p class="mu">No notifications yet.</p>'}`;
+const lk=k=>{const v=S.set[k];if(!v)return T('This link is not added yet. Please check back soon.');if(!okLink(k,v))return T('This link is not valid right now');window.open(v,'_blank','noopener')};
+function support(u){return `<h2>Profile</h2><div class="card"><b>${E(u.un)}</b> (${E(u.idn)})<div class="mu">${E(u.em||u.mo)}<br>Referral code: ${u.code}</div></div><h2>Customer Service</h2><div class="card opts"><button style="padding:14px;background:linear-gradient(135deg,#229ED9,#0b6fa4);color:#fff" onclick="lk('tg')">✈ Join Telegram</button><button style="padding:14px;background:linear-gradient(135deg,#ff2d2d,#990000);color:#fff" onclick="lk('yt')">▶ Subscribe on YouTube</button><button style="padding:14px;background:linear-gradient(135deg,#f5c542,#e11d2e 55%,#8f0f9c);color:#fff" onclick="lk('ig')">📷 Follow on Instagram</button><button class="gh" onclick="S.set.mail?location.href='mailto:'+S.set.mail:T('Support email not set yet')">Email support</button></div>${S.adm?`<button class="opts" style="width:100%;margin-bottom:8px" onclick="AT='users';go('admin')">Open Admin Panel</button>`:''}<button class="red" style="width:100%" onclick="logout()">Logout</button>`}
+function authV(){let f='';
+if(au==='login'||au==='reset')f=`<input id="li" placeholder="${au==='reset'?'Your email':'Email or mobile'}">${au==='reset'?'':'<input id="lp" type="password" placeholder="Password">'}<button style="width:100%" onclick="${au==='reset'?'reset()':'login()'}">${au==='reset'?'Send reset link':'Login'}</button><p class="mu" style="margin-top:8px"><a href="#" onclick="au='${au==='reset'?'login':'reset'}';R();return false" style="color:var(--g)">${au==='reset'?'Back to login':'Forgot password?'}</a></p>`;
+if(au==='signup')f=`<input id="su" placeholder="Username"><input id="si" placeholder="ID Name"><input id="se" placeholder="Email (or mobile below)"><input id="sm" inputmode="numeric" placeholder="Mobile number (10 digits)"><input id="sp" type="password" placeholder="Password"><input id="sc" type="password" placeholder="Confirm password"><input id="sr" placeholder="Referral code (optional)"><button style="width:100%" onclick="signup()">Create account</button>`;
+return `<main style="padding-top:24px"><div class="logo" style="font-size:28px;text-align:center">Free <b>Redeem</b> Code</div><div class="tabs" style="justify-content:center"><button class="${au==='signup'?'gh':''}" onclick="au='login';R()">Login</button><button class="${au==='signup'?'':'gh'}" onclick="au='signup';R()">Sign up</button></div><div class="card">${f}<div id="er" style="color:#ff6b78;font-weight:700;margin-top:8px"></div></div></main>`}
+function R(){const a=$('#app');if(!READY){a.innerHTML='<main style="padding-top:40px"><div class="card"><h3>Firebase not connected yet</h3><p class="mu" style="margin-top:8px">Open this file, find CFG near the top of the script, and paste your Firebase web config (apiKey, authDomain, projectId, appId). Also check that you have internet.</p></div></main>';return}
+if(!S.ok)return;if(!S.id){const e=$('#er'),keep=e&&document.activeElement&&document.activeElement.tagName==='INPUT';if(keep&&$('#app').dataset.v===au)return;a.dataset.v=au;a.innerHTML=authV();return}
+a.dataset.v='';const u=S.u;if(!u){a.innerHTML='<main style="padding-top:40px;text-align:center"><p class="mu">Setting up your account...</p><button class="red" style="margin-top:14px" onclick="logout()">Logout</button></main>';return}
+if(pg==='notif'&&unread(u)){db.doc('users/'+S.id).update({seen:Date.now()}).catch(()=>{})}
+const N=[['home','🏠','Home'],['earn','🪙','Earn'],['redeem','🎁','Redeem'],['wallet','👛','Wallet'],['notif','🔔','Alerts'],['support','🎧','Support']];
+const body=pg==='admin'&&S.adm?admin():({home,earn,redeem,wallet,notif:notifs,support}[pg]||home)(u),af=document.activeElement,keepId=af&&af.id&&af.tagName==='INPUT'?af.id:null,kv=keepId?af.value:'';
+a.innerHTML=`<div class="top"><span class="logo">Free <b>Redeem</b> Code</span><span class="mu">🪙 ${u.coins}</span></div><main>${body}</main><nav>${N.map(n=>`<a class="${pg===n[0]?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}${n[0]==='notif'&&unread(u)&&pg!=='notif'?`<em>${unread(u)}</em>`:''}</a>`).join('')}</nav>`;
+if(keepId){const e=document.getElementById(keepId);if(e){e.value=kv;e.focus()}}}
+setInterval(()=>document.querySelectorAll('.cd').forEach(e=>{const t=+e.dataset.t;if(t<=864e5){e.textContent='Sending request...';return}const d=t-Date.now();if(d<=0){e.textContent='24 hours passed. Please contact Support if you have no reply.';return}const s=Math.floor(d/1000),z=n=>String(n).padStart(2,'0');e.textContent='Reply expected within '+z(Math.floor(s/3600))+':'+z(Math.floor(s%3600/60))+':'+z(s%60)}),1000);
+R();
+</script></body></html>
